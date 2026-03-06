@@ -1,0 +1,6 @@
+Accept: */*
+Content-Type: application/json
+Content-Length: 583
+
+{"device_name":"Airlock","events":[{"count":1,"signal":"detected","source":"one person","timestamp":1772800455937},{"count":1,"signal":"count","source":"one person","timestamp":1772800455937},{"count":1,"signal":"count","source":"two persons","timestamp":1772800455937},{"count":1,"signal":"count","source":"three persons","timestamp":1772800455937},{"count":1,"signal":"count","source":"four persons","timestamp":1772800455937}],"interval_end":1772800456000,"interval_start":1772800455000,"last_reset":1772789486549,"mac":"F0:AC:D7:10:2D:3E","message_id":396,"site_name":"Schleuse"}
+Server empfängt: 
