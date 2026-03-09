@@ -12,6 +12,8 @@ type
 
   { TForm1 }
   TForm1 = class(TForm)
+    ButtonDisconnectClient: TButton;
+    ButtonStop: TButton;
     ButtonConnect: TButton;
     ButtonSend: TButton;
     ButtonStart: TButton;
@@ -29,8 +31,10 @@ type
     Memo2: TMemo;
     MemoLog: TMemo;
     procedure ButtonConnectClick(Sender: TObject);
+    procedure ButtonDisconnectClientClick(Sender: TObject);
     procedure ButtonSendClick(Sender: TObject);
     procedure ButtonStartClick(Sender: TObject);
+    procedure ButtonStopClick(Sender: TObject);
     procedure LTCPComponent1Accept(aSocket: TLSocket);
     procedure LTCPComponent1CanSend(aSocket: TLSocket);
     procedure LTCPComponent1Disconnect(aSocket: TLSocket);
@@ -38,6 +42,7 @@ type
     procedure LTCPComponent1Receive(aSocket: TLSocket);
     procedure LTCPComponent2Accept(aSocket: TLSocket);
     procedure LTCPComponent2Connect(aSocket: TLSocket);
+    procedure LTCPComponent2Disconnect(aSocket: TLSocket);
     procedure LTCPComponent2Error(const msg: string; aSocket: TLSocket);
     procedure LTCPComponent2Receive(aSocket: TLSocket);
   private
@@ -64,6 +69,12 @@ begin
   MemoLog.Lines.Add('Server gestartet');
 end;
 
+procedure TForm1.ButtonStopClick(Sender: TObject);
+begin
+  LTCPComponent1.Disconnect(true);
+  MemoLog.Lines.Add('Server gestoppt');
+end;
+
 procedure TForm1.LTCPComponent1Accept(aSocket: TLSocket);
 begin
   MemoLog.Lines.Add('Client verbunden');
@@ -73,6 +84,7 @@ end;
 procedure TForm1.LTCPComponent1CanSend(aSocket: TLSocket);
 begin
   memo1.Color:= clYellow;
+  MemoLog.Lines.Add('Server bereit zum Senden');
 end;
 
 procedure TForm1.LTCPComponent1Disconnect(aSocket: TLSocket);
@@ -102,7 +114,7 @@ end;
 
 procedure TForm1.LTCPComponent2Accept(aSocket: TLSocket);
 begin
-
+  MemoLog.Lines.Add('Client verbunden mit Server');
 end;
 
 procedure TForm1.LTCPComponent2Connect(aSocket: TLSocket);
@@ -110,9 +122,15 @@ begin
   memo2.Color:= clLime;
 end;
 
+procedure TForm1.LTCPComponent2Disconnect(aSocket: TLSocket);
+begin
+  MemoLog.Lines.Add('Client getrennt');
+end;
+
 procedure TForm1.LTCPComponent2Error(const msg: string; aSocket: TLSocket);
 begin
   memo2.Color:= clRed;
+  MemoLog.Lines.Add('Client Verbindung Error');
 end;
 
 procedure TForm1.LTCPComponent2Receive(aSocket: TLSocket);
@@ -127,7 +145,11 @@ end;
 procedure TForm1.ButtonConnectClick(Sender: TObject);
 begin
   LTCPComponent2.Connect(EditHostClient.Text, StrToInt(EditPortClient.Text));
-  MemoLog.Lines.Add('Client verbunden mit Server');
+end;
+
+procedure TForm1.ButtonDisconnectClientClick(Sender: TObject);
+begin
+  LTCPComponent2.Disconnect(true);
 end;
 
 procedure TForm1.ButtonSendClick(Sender: TObject);

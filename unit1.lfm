@@ -33,7 +33,7 @@ object Form1: TForm1
     TabOrder = 2
   end
   object ButtonSend: TButton
-    Left = 176
+    Left = 272
     Height = 25
     Top = 22
     Width = 75
@@ -128,6 +128,24 @@ object Form1: TForm1
     State = cbChecked
     TabOrder = 9
   end
+  object ButtonStop: TButton
+    Left = 168
+    Height = 25
+    Top = 22
+    Width = 75
+    Caption = 'Stop'
+    OnClick = ButtonStopClick
+    TabOrder = 10
+  end
+  object ButtonDisconnectClient: TButton
+    Left = 256
+    Height = 25
+    Top = 168
+    Width = 75
+    Caption = 'Disconnect'
+    OnClick = ButtonDisconnectClientClick
+    TabOrder = 11
+  end
   object LTCPComponent1: TLTCPComponent
     Port = 0
     OnReceive = LTCPComponent1Receive
@@ -144,6 +162,7 @@ object Form1: TForm1
     Port = 0
     OnReceive = LTCPComponent2Receive
     OnError = LTCPComponent2Error
+    OnDisconnect = LTCPComponent2Disconnect
     OnConnect = LTCPComponent2Connect
     OnAccept = LTCPComponent2Accept
     Timeout = 0
