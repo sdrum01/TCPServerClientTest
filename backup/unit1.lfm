@@ -146,6 +146,24 @@ object Form1: TForm1
     OnClick = ButtonDisconnectClientClick
     TabOrder = 11
   end
+  object b_saveLog: TButton
+    Left = 176
+    Height = 18
+    Top = 292
+    Width = 75
+    Caption = 'Save Log'
+    OnClick = b_saveLogClick
+    TabOrder = 12
+  end
+  object b_clearLog: TButton
+    Left = 256
+    Height = 18
+    Top = 292
+    Width = 75
+    Caption = 'Clear Log'
+    OnClick = b_clearLogClick
+    TabOrder = 13
+  end
   object LTCPComponent1: TLTCPComponent
     Port = 0
     OnReceive = LTCPComponent1Receive

@@ -12,6 +12,8 @@ type
 
   { TForm1 }
   TForm1 = class(TForm)
+    b_saveLog: TButton;
+    b_clearLog: TButton;
     ButtonDisconnectClient: TButton;
     ButtonStop: TButton;
     ButtonConnect: TButton;
@@ -30,11 +32,13 @@ type
     Memo1: TMemo;
     Memo2: TMemo;
     MemoLog: TMemo;
+    procedure b_clearLogClick(Sender: TObject);
     procedure ButtonConnectClick(Sender: TObject);
     procedure ButtonDisconnectClientClick(Sender: TObject);
     procedure ButtonSendClick(Sender: TObject);
     procedure ButtonStartClick(Sender: TObject);
     procedure ButtonStopClick(Sender: TObject);
+    procedure b_saveLogClick(Sender: TObject);
     procedure LTCPComponent1Accept(aSocket: TLSocket);
     procedure LTCPComponent1CanSend(aSocket: TLSocket);
     procedure LTCPComponent1Disconnect(aSocket: TLSocket);
@@ -66,36 +70,46 @@ implementation
 procedure TForm1.ButtonStartClick(Sender: TObject);
 begin
   LTCPComponent1.Listen(StrToInt(EditPort.Text));
-  MemoLog.Lines.Add('Server gestartet');
+  MemoLog.Lines.Add('Server start');
 end;
 
 procedure TForm1.ButtonStopClick(Sender: TObject);
 begin
   LTCPComponent1.Disconnect(true);
-  MemoLog.Lines.Add('Server gestoppt');
+  MemoLog.Lines.Add('Server stop');
+end;
+
+procedure TForm1.b_saveLogClick(Sender: TObject);
+var filename : string;
+begin
+  filename := ExtractFilePath(Application.ExeName)+'TCPlog_'+ FormatDateTime('yyyymmdd_hhnnss', Now) +'.log';
+  memoLog.Lines.SaveToFile(filename);
+  if (FileExists(filename))then showMessage('Log saved at '+ filename)
+    else showMessage('Error writing log at '+ filename);
 end;
 
 procedure TForm1.LTCPComponent1Accept(aSocket: TLSocket);
 begin
-  MemoLog.Lines.Add('Client verbunden');
+  MemoLog.Lines.Add('Client connected');
   memo1.Color:= clLime;
 end;
 
 procedure TForm1.LTCPComponent1CanSend(aSocket: TLSocket);
 begin
   memo1.Color:= clYellow;
-  MemoLog.Lines.Add('Server bereit zum Senden');
+  //MemoLog.Lines.Add('Server bereit zum Senden');
 end;
 
 procedure TForm1.LTCPComponent1Disconnect(aSocket: TLSocket);
 begin
-  MemoLog.Lines.Add('Client getrennt');
+  MemoLog.Lines.Add('Client disconnected');
 end;
 
 procedure TForm1.LTCPComponent1Error(const msg: string; aSocket: TLSocket);
 begin
   memo1.Color:= clRed;
 end;
+
 
 procedure TForm1.LTCPComponent1Receive(aSocket: TLSocket);
 var
@@ -111,6 +125,8 @@ begin
   //if Length(s) > 0 then
     //aSocket.SendMessage(s); // Echo zurück
 end;
+
+
 
 procedure TForm1.LTCPComponent2Accept(aSocket: TLSocket);
 begin
@@ -139,12 +155,16 @@ var
 begin
   aSocket.GetMessage(s);
   Memo2.Lines.Add(DateTimeToStr(Now)+ ' Client receive: ' +#13#10+ s);
-  //Memo2.Lines.Add(s);
 end;
 
 procedure TForm1.ButtonConnectClick(Sender: TObject);
 begin
   LTCPComponent2.Connect(EditHostClient.Text, StrToInt(EditPortClient.Text));
+end;
+
+procedure TForm1.b_clearLogClick(Sender: TObject);
+begin
+  MemoLog.Clear;
 end;
 
 procedure TForm1.ButtonDisconnectClientClick(Sender: TObject);

@@ -1,0 +1,99 @@
+------------------------------------------------------------------
+3/11/2026 16:36:18 Server receive: 
+POST /IntentEvent HTTP/1.1
+Host: 192.168.1.1:5101
+Accept: */*
+Content-Type: application/json
+Content-Length: 583
+
+{"device_name":"Airlock","events":[{"count":1,"signal":"detected","source":"one person","timestamp":1773243346827},{"count":1,"signal":"count","source":"one person","timestamp":1773243346827},{"count":1,"signal":"count","source":"two persons","timestamp":1773243346827},{"count":1,"signal":"count","source":"three persons","timestamp":1773243346827},{"count":1,"signal":"count","source":"four persons","timestamp":1773243346827}],"interval_end":1773243347000,"interval_start":1773243346000,"last_reset":1773241658814,"mac":"F0:AC:D7:10:2D:3E","message_id":146,"site_name":"Schleuse"}
+------------------------------------------------------------------
+3/11/2026 16:36:23 Server receive: 
+
+Client getrennt
+Client verbunden
+Server bereit zum Senden
+Server bereit zum Senden
+------------------------------------------------------------------
+3/11/2026 16:36:23 Server receive: 
+POST /IntentEvent HTTP/1.1
+Host: 192.168.1.1:5101
+Accept: */*
+Content-Type: application/json
+Content-Length: 583
+
+{"device_name":"Airlock","events":[{"count":1,"signal":"detected","source":"one person","timestamp":1773243346827},{"count":1,"signal":"count","source":"one person","timestamp":1773243346827},{"count":1,"signal":"count","source":"two persons","timestamp":1773243346827},{"count":1,"signal":"count","source":"three persons","timestamp":1773243346827},{"count":1,"signal":"count","source":"four persons","timestamp":1773243346827}],"interval_end":1773243347000,"interval_start":1773243346000,"last_reset":1773241658814,"mac":"F0:AC:D7:10:2D:3E","message_id":146,"site_name":"Schleuse"}
+------------------------------------------------------------------
+3/11/2026 16:36:28 Server receive: 
+
+Client getrennt
+Client verbunden
+------------------------------------------------------------------
+3/11/2026 16:36:28 Server receive: 
+POST /IntentEvent HTTP/1.1
+Host: 192.168.1.1:5101
+Accept: */*
+Content-Type: application/json
+Content-Length: 584
+
+{"device_name":"Airlock","events":[{"count":2,"signal":"count","source":"one person","timestamp":1773243353761},{"count":2,"signal":"detected","source":"two persons","timestamp":1773243353761},{"count":2,"signal":"count","source":"two persons","timestamp":1773243353761},{"count":2,"signal":"count","source":"three persons","timestamp":1773243353761},{"count":2,"signal":"count","source":"four persons","timestamp":1773243353761}],"interval_end":1773243354000,"interval_start":1773243353000,"last_reset":1773241658814,"mac":"F0:AC:D7:10:2D:3E","message_id":147,"site_name":"Schleuse"}
+Server bereit zum Senden
+------------------------------------------------------------------
+3/11/2026 16:36:28 Server receive: 
+
+Server bereit zum Senden
+------------------------------------------------------------------
+3/11/2026 16:36:33 Server receive: 
+
+Client getrennt
+Client verbunden
+------------------------------------------------------------------
+3/11/2026 16:36:34 Server receive: 
+POST /IntentEvent HTTP/1.1
+Host: 192.168.1.1:5101
+Accept: */*
+Content-Type: application/json
+Content-Length: 584
+
+{"device_name":"Airlock","events":[{"count":2,"signal":"count","source":"one person","timestamp":1773243353761},{"count":2,"signal":"detected","source":"two persons","timestamp":1773243353761},{"count":2,"signal":"count","source":"two persons","timestamp":1773243353761},{"count":2,"signal":"count","source":"three persons","timestamp":1773243353761},{"count":2,"signal":"count","source":"four persons","timestamp":1773243353761}],"interval_end":1773243354000,"interval_start":1773243353000,"last_reset":1773241658814,"mac":"F0:AC:D7:10:2D:3E","message_id":147,"site_name":"Schleuse"}
+Server bereit zum Senden
+------------------------------------------------------------------
+3/11/2026 16:36:39 Server receive: 
+
+Client getrennt
+Client verbunden
+------------------------------------------------------------------
+3/11/2026 16:36:39 Server receive: 
+POST /IntentEvent HTTP/1.1
+Host: 192.168.1.1:5101
+Accept: */*
+Content-Type: application/json
+Content-Length: 503
+
+{"device_name":"Airlock","events":[{"count":1,"signal":"count","source":"one person","timestamp":1773243360694},{"count":1,"signal":"count","source":"two persons","timestamp":1773243360694},{"count":1,"signal":"count","source":"three persons","timestamp":1773243360694},{"count":1,"signal":"count","source":"four persons","timestamp":1773243360694}],"interval_end":1773243361000,"interval_start":1773243360000,"last_reset":1773241658814,"mac":"F0:AC:D7:10:2D:3E","message_id":148,"site_name":"Schleuse"}
+Server bereit zum Senden
+------------------------------------------------------------------
+3/11/2026 16:36:39 Server receive: 
+
+Server bereit zum Senden
+------------------------------------------------------------------
+3/11/2026 16:36:44 Server receive: 
+
+Client getrennt
+Client verbunden
+Server bereit zum Senden
+Server bereit zum Senden
+------------------------------------------------------------------
+3/11/2026 16:36:44 Server receive: 
+POST /IntentEvent HTTP/1.1
+Host: 192.168.1.1:5101
+Accept: */*
+Content-Type: application/json
+Content-Length: 503
+
+{"device_name":"Airlock","events":[{"count":1,"signal":"count","source":"one person","timestamp":1773243360694},{"count":1,"signal":"count","source":"two persons","timestamp":1773243360694},{"count":1,"signal":"count","source":"three persons","timestamp":1773243360694},{"count":1,"signal":"count","source":"four persons","timestamp":1773243360694}],"interval_end":1773243361000,"interval_start":1773243360000,"last_reset":1773241658814,"mac":"F0:AC:D7:10:2D:3E","message_id":148,"site_name":"Schleuse"}
+------------------------------------------------------------------
+3/11/2026 16:36:49 Server receive: 
+
+Client getrennt
+Server gestoppt
