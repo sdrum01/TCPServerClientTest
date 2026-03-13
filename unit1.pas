@@ -6,7 +6,7 @@ interface
 
 uses
   Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls,
-  lNetComponents, lNet;
+  lNetComponents, lNet, IniFiles;
 
 type
 
@@ -39,6 +39,8 @@ type
     procedure ButtonStartClick(Sender: TObject);
     procedure ButtonStopClick(Sender: TObject);
     procedure b_saveLogClick(Sender: TObject);
+    procedure FormClose(Sender: TObject; var CloseAction: TCloseAction);
+    procedure FormCreate(Sender: TObject);
     procedure LTCPServerAccept(aSocket: TLSocket);
     procedure LTCPServerCanSend(aSocket: TLSocket);
     procedure LTCPServerDisconnect(aSocket: TLSocket);
@@ -50,7 +52,8 @@ type
     procedure LTCPClientError(const msg: string; aSocket: TLSocket);
     procedure LTCPClientReceive(aSocket: TLSocket);
   private
-
+    procedure LoadSettings;
+    procedure SaveSettings;
   public
 
   end;
@@ -63,9 +66,41 @@ implementation
 
 {$R *.lfm}
 
-
+function GetIniName: string;
+begin
+  Result := ExtractFilePath(Application.ExeName) + 'TCPTest.ini';
+end;
 
 { -------------------- Form -------------------- }
+
+procedure TForm1.LoadSettings;
+var
+  Ini: TIniFile;
+begin
+
+  Ini := TIniFile.Create(GetIniName);
+  try
+    EditPort.Text := Ini.ReadString('Network', 'ServerPort', '5101');
+    EditPortClient.Text := Ini.ReadString('Network', 'ClientPort', '5101');
+    EditHostClient.Text := Ini.ReadString('Network', 'ClientHost', '127.0.0.1');
+  finally
+    Ini.Free;
+  end;
+end;
+
+procedure TForm1.SaveSettings;
+var
+  Ini: TIniFile;
+begin
+  Ini := TIniFile.Create(GetIniName);
+  try
+    Ini.WriteString('Network', 'ServerPort', EditPort.Text);
+    Ini.WriteString('Network', 'ClientPort', EditPortClient.Text);
+    Ini.WriteString('Network', 'ClientHost', EditHostClient.Text);
+  finally
+    Ini.Free;
+  end;
+end;
 
 procedure TForm1.ButtonStartClick(Sender: TObject);
 begin
@@ -88,21 +123,30 @@ begin
     else showMessage('Error writing log at '+ filename);
 end;
 
+procedure TForm1.FormClose(Sender: TObject; var CloseAction: TCloseAction);
+begin
+  SaveSettings;
+end;
+
+procedure TForm1.FormCreate(Sender: TObject);
+begin
+  LoadSettings;
+end;
+
 procedure TForm1.LTCPServerAccept(aSocket: TLSocket);
 begin
-  MemoLog.Lines.Add('Client connected');
+  MemoLog.Lines.Add('Server connected');
   memo1.Color:= clLime;
 end;
 
 procedure TForm1.LTCPServerCanSend(aSocket: TLSocket);
 begin
   memo1.Color:= clYellow;
-  //MemoLog.Lines.Add('Server bereit zum Senden');
 end;
 
 procedure TForm1.LTCPServerDisconnect(aSocket: TLSocket);
 begin
-  MemoLog.Lines.Add('Client disconnected');
+  MemoLog.Lines.Add('Server disconnected');
 end;
 
 procedure TForm1.LTCPServerError(const msg: string; aSocket: TLSocket);
@@ -130,7 +174,7 @@ end;
 
 procedure TForm1.LTCPClientAccept(aSocket: TLSocket);
 begin
-  MemoLog.Lines.Add('Client verbunden mit Server');
+  MemoLog.Lines.Add('Client connected');
 end;
 
 procedure TForm1.LTCPClientConnect(aSocket: TLSocket);
@@ -140,13 +184,13 @@ end;
 
 procedure TForm1.LTCPClientDisconnect(aSocket: TLSocket);
 begin
-  MemoLog.Lines.Add('Client getrennt');
+  MemoLog.Lines.Add('Client disconnected');
 end;
 
 procedure TForm1.LTCPClientError(const msg: string; aSocket: TLSocket);
 begin
   memo2.Color:= clRed;
-  MemoLog.Lines.Add('Client Verbindung Error');
+  MemoLog.Lines.Add('Client connection Error');
 end;
 
 procedure TForm1.LTCPClientReceive(aSocket: TLSocket);
